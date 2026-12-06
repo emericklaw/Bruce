@@ -707,7 +707,10 @@ void ducky_startKb(HIDInterface *&hid, bool ble, int functionId) {
             printStatusBadUSBBLE("USB Host Connected");
 #else
             mySerial.begin(
-                CH9329_DEFAULT_BAUDRATE, SERIAL_8N1, bruceConfigPins.badusb_bus.rx, bruceConfigPins.badusb_bus.tx
+                CH9329_DEFAULT_BAUDRATE,
+                SERIAL_8N1,
+                bruceConfigPins.badusb_bus.rx,
+                bruceConfigPins.badusb_bus.tx
             );
             delay(100);
             hid = new CH9329_Keyboard_();
@@ -864,8 +867,8 @@ void key_input(FS fs, const String &bad_script, HIDInterface *_hid) {
     String RepeatTmp = "";
     std::map<String, String> duckyDefines;
 
-    static int nextStringDelay = -1;
-    static int defaultStringDelay = bruceConfig.badUSBBLEKeyDelay;
+    int nextStringDelay = -1;
+    int defaultStringDelay = bruceConfig.badUSBBLEKeyDelay;
     currentOutputY = 0;
 
     _hid->releaseAll();
